@@ -36,14 +36,14 @@ ALL_TABLES="${FULLY_REPLICATED_TABLES}"
 # CSV dialect definitions for the tables
 CoaddPatches_CSV_DIALECT='--fields-enclosed-by=" --fields-terminated-by=,'
 
-#APP=unpublish-database
-#LOG=${LOG_DIR}/${APP}.log
-#echo $(TIMESTAMP)"Unpublish database ${DATABASE} -> ${LOG}"
-#${TOOLS}/${APP}.py ${DATABASE_OPT} ${VERBOSE_OPT} ${DEBUG_OPT} >& ${LOG}
-#if [ $? -ne 0 ] ; then
-#  echo $(TIMESTAMP)FAILED;
-#  exit 1;
-#fi
+APP=unpublish-database
+LOG=${LOG_DIR}/${APP}.log
+echo $(TIMESTAMP)"Unpublish database ${DATABASE} -> ${LOG}"
+${TOOLS}/${APP}.py ${DATABASE_OPT} ${VERBOSE_OPT} ${DEBUG_OPT} >& ${LOG}
+if [ $? -ne 0 ] ; then
+  echo $(TIMESTAMP)FAILED;
+  exit 1;
+fi
 
 APP=delete-table
 for TABLE in ${ALL_TABLES}; do
