@@ -1,7 +1,7 @@
 # Launch the ingest within the container to avoid interrupting the operation
 # if disconnected from the machine.
 
-IMAGE=ghcr.io/lsst/qserv-xrd-build-rubinqsv:2026.7.1-rc1-3-g375972aab
+IMAGE=ghcr.io/lsst/qserv-xrd-build-rubinqsv:2026.11.4-xrd-rc1
 CONTAINER=qserv-ingest
 
 docker run --init --rm -it -d \

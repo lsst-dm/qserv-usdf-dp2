@@ -1,0 +1,20 @@
+{
+    "database": "dp2",
+    "table": "Object",
+    "index": "idx_objectId_subChunkId",
+    "spec": "UNIQUE",
+    "comment": "The unique composite index on (objectId,subChunkId) as required for the MySQL partitioned tables",
+    "columns": [
+        {
+            "column": "subChunkId",
+            "length": 0,
+            "ascending": 1
+        },
+        {
+            "column": "objectId",
+            "length": 0,
+            "ascending": 1
+        }
+    ],
+    "admin_auth_key":""
+}

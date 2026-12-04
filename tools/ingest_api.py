@@ -403,6 +403,17 @@ class ingest_api:
         }
         return self._put(url, data)
 
+    def persist_sub_chunks(self, database, table, persist):
+        if self._debug:
+            _info("SUB-CHNK:  database={} table={} persist={}".format(database, table, persist))
+
+        url = "{}/replication/sql/sub-chunking/{}/{}".format(self._qserv_config["repl-contr-url"], database, table)
+        data = {}
+        if persist:
+            return self._put(url, data)
+        else:
+            return self._delete(url, data)
+
     def _get_repl_config(self):
         if self._debug:
             _info("GET-REP-CONFIG:")
