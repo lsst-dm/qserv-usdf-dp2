@@ -271,9 +271,20 @@ class ingest_api:
 
         return trans_id
 
+    def scan_table_index(self, database, table, overlap):
+        if self._debug:
+            _info("INDEX-GET: database={} table={}".format(database, table,))
+
+        data = {
+            "overlap": overlap,
+        }
+        url = "{}/replication/sql/index/{}/{}".format(self._qserv_config["repl-contr-url"], database, table)
+
+        return self._get(url, data)
+
     def create_table_index(self, database, table, data, overlap):
         if self._debug:
-            _info("INDEX:     database={} table={}".format(database, table))
+            _info("INDEX-NEW: database={} table={}".format(database, table))
 
         data["database"] = database
         data["table"] = table
@@ -284,7 +295,7 @@ class ingest_api:
 
     def delete_table_index(self, database, table, index, overlap):
         if self._debug:
-            _info("INDEX:     database={} table={} index={}".format(database, table, index))
+            _info("INDEX-DEL: database={} table={} index={}".format(database, table, index))
 
         data = {
             "database": database,
