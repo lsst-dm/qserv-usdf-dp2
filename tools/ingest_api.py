@@ -425,6 +425,19 @@ class ingest_api:
         else:
             return self._delete(url, data)
 
+    def set_worker_status(self, worker, is_enabled, is_read_only):
+        status = ""
+        if is_enabled is not None:
+            status = "?is-enabled={}".format(is_enabled)
+        if is_read_only is not None:
+            status = status + ("?" if status == "" else "&") + "is-read-only={}".format(is_read_only)
+        if self._debug:
+            _info("WORKER:   worker={} {}".format(worker, status))
+
+        url = "{}/replication/config/worker/{}{}".format(self._qserv_config["repl-contr-url"], worker, status,)
+        data = {}
+        return self._put(url, data)
+
     def _get_repl_config(self):
         if self._debug:
             _info("GET-REP-CONFIG:")
